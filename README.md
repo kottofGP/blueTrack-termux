@@ -34,6 +34,20 @@ El repositorio usa datos simulados en `MockAuthRepository` y
 `MockVehicleRepository`. Para conectar el backend, crea implementaciones reales
 de `AuthRepository` y `VehicleRepository` sin cambiar la capa de presentación.
 
+## Descargar APK desde GitHub Actions
+
+El workflow **Android APK** compila `:app:assembleDebug` en GitHub Actions al
+actualizar `main`, abrir un pull request con cambios Android o ejecutarlo
+manualmente desde **Actions → Android APK → Run workflow**. Al terminar, abre
+la ejecución y descarga el artefacto `BlueTrack-android-debug-*` desde la
+sección **Artifacts**. Incluye `BlueTrack-debug.apk` y su checksum SHA-256; el
+artefacto se conserva durante 14 días.
+
+Es un APK debug instalable para evaluación, firmado con la clave de depuración
+generada por Gradle. No es una versión de producción y no incluye secretos ni
+conexión real a systemStar. Consulta [docs/android-roadmap.md](docs/android-roadmap.md)
+para separar las funciones disponibles de la integración y funciones pendientes.
+
 ## Ejecutar en Termux
 
 El proyecto conserva la configuración de Termux usada por la versión original:

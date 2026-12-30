@@ -18,10 +18,27 @@
 Desde terminal:
 
 ```bash
-./gradlew assembleDebug
+./gradlew :app:assembleDebug
 ```
 
 El APK se genera en `app/build/outputs/apk/debug/`.
+
+## Compilar en GitHub Actions
+
+El workflow `Android APK` compila el APK debug en un runner Ubuntu con JDK 21
+y Android SDK 34. Se ejecuta al actualizar `main`, crear un pull request con
+cambios Android o manualmente desde la pestaña **Actions** del repositorio.
+
+Al finalizar:
+
+1. Abre la ejecución del workflow.
+2. Descarga el artefacto `BlueTrack-android-debug-*` en **Artifacts**.
+3. Extrae `BlueTrack-debug.apk` y, opcionalmente, comprueba su integridad con
+   el archivo `BlueTrack-debug.apk.sha256`.
+
+Los artefactos se conservan 14 días. El APK debug es para pruebas y no equivale
+a un release firmado con una clave de distribución. No se requieren secretos
+de firma para este workflow.
 
 ## Compilar en Termux
 
@@ -53,8 +70,9 @@ bash termux-setup.sh
 
 La aplicación usa `MockAuthRepository` y `MockVehicleRepository`. Cualquier
 login con usuario y contraseña no vacíos permite probar la navegación local.
-Sustituye estos repositorios por implementaciones HTTP cuando el API de
-systemStar esté disponible.
+La integración con el API de BlueTrack/systemStar aún está pendiente para esta
+app Android; el estado y las dependencias están descritos en
+[android-roadmap.md](android-roadmap.md).
 
 ## Estética
 
